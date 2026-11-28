@@ -6,6 +6,7 @@ export const serversTable = pgTable('servers', {
 	managerRoleId: varchar({ length: 255 }).notNull(),
 	moderatorRoleId: varchar({ length: 255 }).notNull(),
 	logChannelId: varchar({ length: 255 }).notNull(),
+	apiCommandLastUsed: varchar({ length: 255 }), // timestamp of when a command that uses the ERLC API was used
 });
 
 export const moderationsTable = pgTable('moderations', {

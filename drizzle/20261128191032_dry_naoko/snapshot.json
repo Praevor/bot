@@ -1,0 +1,37 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "fd9b7106-9d83-43a7-9155-23135f9fae10",
+	"prevIds": ["bf9790bf-aa25-4ba8-9697-492edc181ea8"],
+	"footprints": [
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "servers", "apiCommandLastUsed"],
+			"writes": [
+				"s|col|public.servers.apiCommandLastUsed",
+				"n|col|public.servers.apiCommandLastUsed",
+				"e|col|public.servers.apiCommandLastUsed"
+			],
+			"reads": ["n|tbl|public.servers", "n|sch|public"]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "servers",
+				"name": "apiCommandLastUsed",
+				"type": "varchar(255)",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		}
+	]
+}

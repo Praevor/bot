@@ -2,6 +2,7 @@ import { ApplicationCommandOptionType, ChatInputCommandInteraction } from 'disco
 import { Command } from '../index.js';
 import { newLog } from '../../util/newLog.js';
 import { getRank } from '../../util/getRank.js';
+import { isLimited } from '../../util/rateLimiter.js';
 
 export default {
 	data: {
@@ -48,6 +49,16 @@ export default {
 
 		if (!interaction.guildId) {
 			await interaction.editReply('You can only use this in a server');
+			return;
+		}
+
+		const isRateLimited = await isLimited(interaction.guildId);
+		if (!isRateLimited.ok) {
+			await interaction.editReply(isRateLimited.error);
+			return;
+		}
+		if (isRateLimited.data) {
+			await interaction.editReply(`Rate limited, try again in ${isRateLimited.data} seconds.`);
 			return;
 		}
 

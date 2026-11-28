@@ -4,6 +4,7 @@ import { getServerKey } from '../../util/getServerKey.js';
 import { Command } from '../index.js';
 import { Player } from '../../types/Player.js';
 import { locToMap } from '../../util/locToMap.js';
+import { isLimited } from '../../util/rateLimiter.js';
 
 export default {
 	data: {
@@ -14,6 +15,16 @@ export default {
 		await interaction.deferReply();
 		if (!interaction.guildId) {
 			await interaction.editReply({ content: 'You can only use this in a server' });
+			return;
+		}
+
+		const isRateLimited = await isLimited(interaction.guildId);
+		if (!isRateLimited.ok) {
+			await interaction.editReply(isRateLimited.error);
+			return;
+		}
+		if (isRateLimited.data) {
+			await interaction.editReply(`Rate limited, try again in ${isRateLimited.data} seconds.`);
 			return;
 		}
 

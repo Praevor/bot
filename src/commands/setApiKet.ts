@@ -3,6 +3,7 @@ import { Command } from './index.js';
 import { addKeyToDb } from '../util/addKeyToDb.js';
 import { getRank } from '../util/getRank.js';
 import { sendLog } from '../util/sendLog.js';
+import { isLimited } from '../util/rateLimiter.js';
 
 export default {
 	data: {
@@ -23,6 +24,16 @@ export default {
 
 		if (!interaction.guildId) {
 			await interaction.editReply({ content: 'This can be only used in servers' });
+			return;
+		}
+
+		const isRateLimited = await isLimited(interaction.guildId);
+		if (!isRateLimited.ok) {
+			await interaction.editReply(isRateLimited.error);
+			return;
+		}
+		if (isRateLimited.data) {
+			await interaction.editReply(`Rate limited, try again in ${isRateLimited.data} seconds.`);
 			return;
 		}
 

@@ -5,6 +5,7 @@ import { callERLCapi } from '../../util/callERLCapi.js';
 import { Player } from '../../types/Player.js';
 import { locToMap } from '../../util/locToMap.js';
 import { Vehicle } from '../../types/Vehicle.js';
+import { isLimited } from '../../util/rateLimiter.js';
 
 export default {
 	data: {
@@ -25,6 +26,16 @@ export default {
 
 		if (!interaction.guildId) {
 			await interaction.editReply({ content: 'This can be only ran in a server' });
+			return;
+		}
+
+		const isRateLimited = await isLimited(interaction.guildId);
+		if (!isRateLimited.ok) {
+			await interaction.editReply(isRateLimited.error);
+			return;
+		}
+		if (isRateLimited.data) {
+			await interaction.editReply(`Rate limited, try again in ${isRateLimited.data} seconds.`);
 			return;
 		}
 

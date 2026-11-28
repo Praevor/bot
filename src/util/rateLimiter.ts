@@ -11,7 +11,7 @@ export async function isLimited(guildId: string): Promise<Result<false | string>
 
 	const last = Number(server.apiCommandLastUsed);
 
-	if (!isNaN(last) && now - last < windowMs) return { ok: true, data: String((now - last) / 1000) };
+	if (!isNaN(last) && now - last < windowMs) return { ok: true, data: String((windowMs - (now - last)) / 1000) };
 
 	await db.update(serversTable).set({ apiCommandLastUsed: now.toString() }).where(eq(serversTable.id, guildId));
 

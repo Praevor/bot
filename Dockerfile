@@ -14,6 +14,8 @@ FROM node:26-slim AS runner
 WORKDIR /app
 
 RUN npm install -g corepack && corepack enable && corepack prepare pnpm@latest --activate
+# git is needed for app
+RUN apt-get update && apt-get install -y git
 
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist

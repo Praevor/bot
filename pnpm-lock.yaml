@@ -11,8 +11,8 @@ importers:
         specifier: ^2.3.0
         version: 2.7.0
       '@erlcjs/core':
-        specifier: 2.0.0
-        version: 2.0.0(supports-color@10.2.2)
+        specifier: ^2.1.0
+        version: 2.1.0(supports-color@10.2.2)
       '@erlcjs/map':
         specifier: 2.1.0
         version: 2.1.0(supports-color@10.2.2)
@@ -258,12 +258,6 @@ packages:
   '@emnapi/runtime@1.11.3':
     resolution:
       { integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA== }
-
-  '@erlcjs/core@2.0.0':
-    resolution:
-      { integrity: sha512-+BRNZjCnrcRFHB5jlSMxGz/CnZCsypESxNoyibMJcWxnOW181OBHUaem8PitAlhWI0fpIoF4gzlshi6eB2bTNw== }
-    engines: { node: '>=20' }
-    hasBin: true
 
   '@erlcjs/core@2.1.0':
     resolution:
@@ -4789,14 +4783,6 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
-
-  '@erlcjs/core@2.0.0(supports-color@10.2.2)':
-    dependencies:
-      '@modelcontextprotocol/sdk': 1.32.2(supports-color@10.2.2)(zod@4.6.7)
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - '@cfworker/json-schema'
-      - supports-color
 
   '@erlcjs/core@2.1.0(supports-color@10.2.2)':
     dependencies:

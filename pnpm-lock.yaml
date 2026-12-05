@@ -11,11 +11,11 @@ importers:
         specifier: ^2.3.0
         version: 2.7.0
       '@erlcjs/core':
-        specifier: 2.0.0
-        version: 2.0.0(supports-color@10.2.2)
+        specifier: ^2.1.0
+        version: 2.1.0(supports-color@10.2.2)
       '@erlcjs/map':
-        specifier: 2.0.0
-        version: 2.0.0(supports-color@10.2.2)
+        specifier: 2.1.0
+        version: 2.1.0(supports-color@10.2.2)
       cryptr:
         specifier: ^6.4.0
         version: 6.4.0
@@ -259,15 +259,15 @@ packages:
     resolution:
       { integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA== }
 
-  '@erlcjs/core@2.0.0':
+  '@erlcjs/core@2.1.0':
     resolution:
-      { integrity: sha512-+BRNZjCnrcRFHB5jlSMxGz/CnZCsypESxNoyibMJcWxnOW181OBHUaem8PitAlhWI0fpIoF4gzlshi6eB2bTNw== }
+      { integrity: sha512-Usc1F1Km7sze0AaGR5dv8Mr6sLqlqzrT2D2SoC3pobMygxr9Y9CzO6ql/ICeKOJOCV2iPN68QD1FouThW85b6Q== }
     engines: { node: '>=20' }
     hasBin: true
 
-  '@erlcjs/map@2.0.0':
+  '@erlcjs/map@2.1.0':
     resolution:
-      { integrity: sha512-cQ/wNeF9l3HHoANu/ykPKPWMdr5Wtspsxh4b4bXA+kWc9dOpUWkLom0sHrga/uQ30RzXNFVWyqn8T5/ga3i9bQ== }
+      { integrity: sha512-E151J0r9QWAJ7/QRFL4C2ucek8oxcZBqAaaiWEJvWdisA8ByRrnzl69GNpd5GLGRNhBAC+YZT2dBrHudQLpzEg== }
 
   '@es-joy/jsdoccomment@0.91.0':
     resolution:
@@ -4784,7 +4784,7 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@erlcjs/core@2.0.0(supports-color@10.2.2)':
+  '@erlcjs/core@2.1.0(supports-color@10.2.2)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(supports-color@10.2.2)(zod@4.6.7)
       zod: 4.6.7
@@ -4792,9 +4792,9 @@ snapshots:
       - '@cfworker/json-schema'
       - supports-color
 
-  '@erlcjs/map@2.0.0(supports-color@10.2.2)':
+  '@erlcjs/map@2.1.0(supports-color@10.2.2)':
     dependencies:
-      '@erlcjs/core': 2.0.0(supports-color@10.2.2)
+      '@erlcjs/core': 2.1.0(supports-color@10.2.2)
       sharp: 0.34.5
     transitivePeerDependencies:
       - '@cfworker/json-schema'

@@ -36,6 +36,8 @@ export async function newLog(
 	if (!robloxJson.data[0]) return { ok: false, error: 'Roblox user not found' };
 
 	const robloxId = robloxJson.data[0].id as string;
+	// The lookup ignores case, so this is the spelling ERLC reports for the player
+	const robloxName = robloxJson.data[0].name as string;
 
 	const server = await getServer(serverId);
 	const key = await getServerKey(serverId);
@@ -62,7 +64,7 @@ export async function newLog(
 	if (!erlcPlayers.ok) return { ok: false, error: `Error while getting players: ${erlcPlayers.error}` };
 	const players = (erlcPlayers.data.body as any).Players as Player[];
 
-	const player = players.find((p) => p.Player.split(':')[0] === robloxUsername);
+	const player = players.find((p) => p.Player.split(':')[0] === robloxName);
 	if (!player) {
 		if (punishmentType === 'BAN') {
 			const res = await callERLCapi('/v2/server/command', key.data, 'POST', { command: `:ban ${robloxId}` });
@@ -70,11 +72,11 @@ export async function newLog(
 			return { ok: true, data: 'Player not found in game but banned and logged' };
 		}
 
-		return { ok: true, data: 'Logged and banned but player not found in game' };
+		return { ok: true, data: 'Logged, but player not found in game' };
 	}
 
 	const res = await callERLCapi('/v2/server/command', key.data, 'POST', {
-		command: `:pm ${robloxUsername} You have received a ${punishmentType.toLowerCase()} for the reason ${reason}`,
+		command: `:pm ${robloxName} You have received a ${punishmentType.toLowerCase()} for the reason ${reason}`,
 	});
 	if (!res.ok) return { ok: false, error: `Logged but got error while PMing: ${res.error}` };
 
@@ -87,7 +89,7 @@ export async function newLog(
 		}
 		case 'KICK': {
 			await new Promise<void>((resolve) => setTimeout(resolve, 5000));
-			const kickRes = await callERLCapi('/v2/server/command', key.data, 'POST', { command: `:kick ${robloxUsername}` });
+			const kickRes = await callERLCapi('/v2/server/command', key.data, 'POST', { command: `:kick ${robloxName}` });
 			if (!kickRes.ok) return { ok: false, error: `Logged but error while kicking: ${kickRes.error}` };
 			break;
 		}

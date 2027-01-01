@@ -11,7 +11,7 @@ const client = new Client({
 		status: 'online',
 		activities: [
 			{ name: 'ERLC servers', type: ActivityType.Watching },
-			{ name: 'custom', type: ActivityType.Custom, state: 'Support server: discord.gg/MQFV52pFAQ' },
+			{ name: 'custom', type: ActivityType.Custom, state: 'Support server: discord.gg/vdHwumGRTa' },
 		],
 	},
 });
